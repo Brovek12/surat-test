@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nomor Surat</title>
+</head>
+<body>
+    <h1>Buat Nomor Surat</h1>
+
+    <form method="POST" action="/surat">
+        {{ csrf_field() }}
+        <select name="kode">
+            <option>SK</option>
+            <option>UND</option>
+            <option>ST</option>
+        </select>
+        <input name="perihal" placeholder="Perihal" value="{{ old('perihal', '') }}" required>
+        <button>Buat Nomor</button>
+    </form>
+
+    {% if error('perihal') %}<p>{{ error('perihal') }}</p>{% endif %}
+
+    <table border="1" cellpadding="6">
+        <tr><th>Nomor</th><th>Perihal</th></tr>
+        {% for surat in daftar %}
+            <tr><td>{{ surat.nomor }}</td><td>{{ surat.perihal }}</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
